@@ -1,5 +1,6 @@
 # Traccar Client for Windows
-**English/英語**
+**English/英語**  
+日本語版README[README Japanese](./README_ja.md)  
   This app is a Traccar Client that runs on Windows. Just like the Traccar Clients for Android and iOS, it can retrieve location information and send it to the Traccar server. However, not all features are implemented.
 It will not **send location information** to any server other than the one configured by the user. Information on nearby Wi-Fi access points (BSSID, RSSI) is sent to [BeaconDB](https://api.beacondb.net/v1/geolocate) for the purpose of **determining location**.
 ## Features
