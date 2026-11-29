@@ -1,24 +1,24 @@
-# Traccar Client For Windows
-**Japanese/日本語**  
-　このアプリはWindowsで動作するTraccar Clientです。Android IOSのTraccar Clientと同じように、位置情報を取得してTraccarサーバーに送信することができます。ただし、すべての機能が実装されているわけではありません。  
-ユーザが設定するサーバ以外に**位置情報は送信**しません。周辺のWi-Fi AP情報(BSSID,RSSI)は**位置情報取得**のために[BeaconDB](https://api.beacondb.net/v1/geolocate)に送信されます。
-## 機能
-このアプリケーションに搭載されている機能は以下の通りです。
-- ユーザが設定するTraccarサーバーに位置情報・バッテリ残量の送信
-- デバイス名・送信間隔のカスタマイズ
-- カスタマイズ(設定)の保存
-- バックグラウンドでの位置情報送信
-- オフライン時の位置情報のバッファ
-- SOS送信機能(alarmクエリ)
-## 動作概要
-　ユーザ設定はconfig.jsonに保存されます。アプリは起動時にconfig.jsonを読み込みます。設定された間隔で位置情報の取得、送信を行います。位置情報の取得・送信の流れ(今すぐ送信を押したときの動作)を文字と図で説明します。
-![About this App(illust)](./Traccar_Client/images/about_this_app.svg)
-### 1.Wi-Fi情報・バッテリ情報の取得
-　アプリははじめに、netshコマンドより、周辺のWi-Fi APのBSSID(MACアドレス)と信号強度(RSSI)を取得します。  
-　バッテリ残量・バッテリ充電状態は、Win32 APIより取得します。
-### 2.位置情報の取得
-　アプリはユーザの設定するTraccarサーバに送信可能かを確認し、オンラインかどうか判定します。もし、オフラインであれば、(1)で取得したWi-Fi情報・バッテリ情報・(2)で取得した位置情報・時刻をローカル(offline_buffer.json)に保存します。オンラインであることを確認すると、(1)で取得したWi-FiのBSSIDとRSSIを[BeaconDBのAPI](https://api.beacondb.net/v1/geolocate)に送信し、位置情報(経度・緯度)と精度を取得します。
-### 3.位置情報の送信
-　オンラインであれば、位置情報、精度、バッテリ残量をユーザの設定するTraccarサーバーに送信します。プロトコルはOsmAndです。クエリパラメータ(deviceid lat lon timestamp batt charg accuracy)としてHTTP GETで送信されます。
-### 4.オフライン時のバッファの送信
-　この処理は、ユーザが設定するTraccarサーバに送信可能かを確認すると行われます。offline_buffer.jsonに保存されたデータをBeaconDBより位置情報を取得し、Traccarサーバに送信します。送信が成功したデータは、offline_buffer.jsonから削除されます。
+# Traccar Client for Windows
+**English/英語**
+  This app is a Traccar Client that runs on Windows. Just like the Traccar Clients for Android and iOS, it can retrieve location information and send it to the Traccar server. However, not all features are implemented.
+It will not **send location information** to any server other than the one configured by the user. Information on nearby Wi-Fi access points (BSSID, RSSI) is sent to [BeaconDB](https://api.beacondb.net/v1/geolocate) for the purpose of **determining location**.
+## Features
+This application includes the following features:
+- Sending location data and battery level to the Traccar server configured by the user
+- Customization of device name and transmission interval
+- Saving customizations (settings)
+- Background transmission of location data
+- Buffering of location data while offline
+- SOS transmission feature (alarm query)
+## Overview of Operation
+　User settings are saved in `config.json`. The app loads `config.json` upon launch. It retrieves and transmits location data at the configured interval. The process of retrieving and transmitting location data (what happens when you tap “Send Now”) is explained below with text and illustrations.
+![About this App (illustration)](./Traccar_Client/images/about_this_app.svg)
+### 1. Retrieving Wi-Fi and Battery Information
+　First, the app uses the `netsh` command to retrieve the BSSIDs (MAC addresses) and signal strengths (RSSI) of nearby Wi-Fi access points.
+　Battery level and charging status are retrieved using the Win32 API.
+### 2. Retrieving Location Information
+  The app checks whether it can send data to the Traccar server configured by the user and determines whether it is online. If it is offline, it saves the Wi-Fi information and battery information obtained in (1), along with the location information and current time obtained in (2), to a local file (offline_buffer.json). Once it confirms that the app is online, it sends the Wi-Fi BSSID and RSSI obtained in (1) to the [BeaconDB API](https://api.beacondb.net/v1/geolocate) to retrieve location information (longitude and latitude) and accuracy.
+### 3. Sending Location Data
+  If the device is online, it sends the location data, accuracy, and remaining battery level to the Traccar server configured by the user. The protocol used is OsmAnd. The data is sent via an HTTP GET request with the query parameters (deviceid lat lon timestamp batt charg accuracy).
+### 4. Sending the Offline Buffer
+　This process is performed after verifying whether data can be sent to the Traccar server configured by the user. The app retrieves location information from BeaconDB and sends the data stored in `offline_buffer.json` to the Traccar server. Data that has been successfully sent is deleted from `offline_buffer.json`.
